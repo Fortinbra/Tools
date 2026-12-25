@@ -2,6 +2,12 @@
 
 Scripts and manufacturing files for 3D printed and laser cut tools I make as I need them.
 
+## Tools
+
+| Tool | Description | Status |
+|------|-------------|--------|
+| [honeycomb-clamp](honeycomb-clamp/) | Hold-downs that keep warped plywood flat on a laser cutter honeycomb bed | Planning |
+
 ## Layout
 
 Each tool gets its own folder:
