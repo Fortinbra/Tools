@@ -4,6 +4,24 @@ Hold-downs that keep slightly warped plywood flat against the honeycomb bed of a
 
 **Status:** Planning. No CAD yet.
 
+## Target machine
+
+**Creality Falcon A1** (enclosed diode laser) with the **official Creality honeycomb panel**, and an aluminum sheet underneath as a sacrificial layer.
+
+| Spec | Value | Source |
+|---|---|---|
+| Honeycomb panel + aluminum plate | 460 × 346 × 15 mm | Creality listing / manual |
+| Max work area | 430 × 316 mm (some sources say 381 × 305, so **verify**) | Creality listing |
+| Enclosure | Fully enclosed, lid-open stop, camera + IR flame detection | Reviews |
+| Z clearance | Tight. A reviewer couldn't fit 10 mm stock on the honeycomb | Review |
+
+**What this means for the design:**
+- **Safe border:** the panel is about 15 mm larger than the work area on each side. If the panel sits in a fixed spot, a band around its edge is **physically out of the beam's reach**, which makes it the ideal clamp zone. Map the edges by jogging the head to its limits.
+- **Height is the hard limit.** Total height (honeycomb + plywood + clamp) has to stay under the head/nozzle travel. Clamps should sit **no higher than the plywood surface + ~3 mm**, or stay entirely in the safe border where the head never passes over (confirm the gantry's clearance there too).
+- **Camera:** the A1's camera can show clamp positions before a job. Bright, high-contrast filament (orange/yellow) makes them easy to spot and keep out of the design area.
+- **Aluminum underneath:** the sacrificial plate isn't magnetic and blocks anything that would hook under the honeycomb, so concept 6 is limited to gripping inside the cells. Whether concept 4 (magnets) works depends on the honeycomb foil itself (test with a fridge magnet).
+- **No room at the frame edge:** the panel nearly fills the enclosure floor, so a C-clamp around the frame lip (concept 3) may not physically fit. Check the gap between the panel and the enclosure walls.
+
 ## Requirements
 
 - Pull or press warped plywood (about 3–6 mm, bowed a few mm) flat against the honeycomb.
@@ -43,7 +61,7 @@ Cut concepts 1 and 2 from 3–6 mm plywood or acrylic on the laser itself, with 
 - ⚠️ Plywood and acrylic are both flammable, so these clamps must stay outside the beam path like any other. Acrylic cams can also crack.
 
 ### 6. Through-the-honeycomb tension
-A pin through a scrap area of the sheet hooks underneath the honeycomb (or into the cell) and tightens with a wing nut from above.
+A pin through a scrap area of the sheet grips inside a honeycomb cell (an expanding or twist-lock tip) and tightens with a wing nut from above. The aluminum plate under the honeycomb rules out hooking underneath.
 - ✅ Pulls the center of the sheet flat, which edge clamps can't do.
 - ⚠️ Costs a drilled or lasered hole in scrap material.
 
@@ -57,19 +75,20 @@ A pin through a scrap area of the sheet hooks underneath the honeycomb (or into 
 
 ## Open questions / measurements needed
 
-- [ ] Laser cutter make/model and bed size
-- [ ] Honeycomb material: steel (magnetic?) or aluminum
-- [ ] Honeycomb cell size (hex across flats), wall thickness, and cell depth
-- [ ] Frame edge profile around the honeycomb (lip thickness, gap underneath)
-- [ ] Clearance between nozzle tip and material at focus (sets the max clamp height above the sheet)
+- [x] Laser cutter: Creality Falcon A1, official honeycomb panel (460 × 346 × 15 mm), aluminum sacrificial plate underneath
+- [ ] Is the honeycomb foil magnetic? (fridge magnet test)
+- [ ] Honeycomb cell size (hex across flats), wall thickness, and cell depth (calipers)
+- [ ] Panel frame edge profile, and the gap between the panel and the enclosure walls
+- [ ] Is the panel position fixed/registered? Jog the head to its X/Y limits and mark the actual safe border on the panel
+- [ ] Clearance from the nozzle tip/head underside to the material at focus, plus gantry clearance over the border zone
 - [ ] Typical plywood thickness(es) and how much warp
 - [ ] How many clamps per job, and whether the center of the sheet needs holding
 
 ## Next steps
 
-1. Take the measurements above.
+1. Take the measurements above. The safe-border map and the head clearance decide everything else.
 2. Print a quick PLA fit-test strip of cell pins with a range of diameters/flex to dial in the grip.
-3. Prototype concept 2 (simplest), then concept 1 if more force is needed.
+3. Prototype concept 2 sized to grip the sheet edge from the safe border, then concept 1 if more force is needed.
 4. Move the parametric source into `src/` once Fusion (or another CAD tool) is available.
 
 ## Folders
