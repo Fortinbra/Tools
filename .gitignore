@@ -1,0 +1,27 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# CAD backups / temp files
+*.FCBak
+*.FCStd1
+*.bak
+*.tmp
+~$*
+*.f3d.lock
+
+# Slicer outputs (printer-specific)
+*.gcode
+*.bgcode
