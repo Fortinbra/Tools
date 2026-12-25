@@ -19,8 +19,17 @@ Hold-downs that keep slightly warped plywood flat against the honeycomb bed of a
 - **Safe border:** the panel is about 15 mm larger than the work area on each side. If the panel sits in a fixed spot, a band around its edge is **physically out of the beam's reach**, which makes it the ideal clamp zone. Map the edges by jogging the head to its limits.
 - **Height is the hard limit.** Total height (honeycomb + plywood + clamp) has to stay under the head/nozzle travel. Clamps should sit **no higher than the plywood surface + ~3 mm**, or stay entirely in the safe border where the head never passes over (confirm the gantry's clearance there too).
 - **Camera:** the A1's camera can show clamp positions before a job. Bright, high-contrast filament (orange/yellow) makes them easy to spot and keep out of the design area.
-- **Aluminum underneath:** the sacrificial plate isn't magnetic and blocks anything that would hook under the honeycomb, so concept 6 is limited to gripping inside the cells. Whether concept 4 (magnets) works depends on the honeycomb foil itself (test with a fridge magnet).
+- **Steel honeycomb (confirmed magnetic), aluminum underneath:** magnets stick to the honeycomb. The sacrificial plate blocks anything that would hook under the honeycomb, so concept 6 is limited to gripping inside the cells.
 - **No room at the frame edge:** the panel nearly fills the enclosure floor, so a C-clamp around the frame lip (concept 3) may not physically fit. Check the gap between the panel and the enclosure walls.
+
+## Honeycomb geometry
+
+Measured cell size is **9–11 mm and inconsistent**. That's expected for two reasons:
+
+1. **A hexagon measures differently depending on direction.** Corner-to-corner is about 1.155× flat-to-flat, so a cell of roughly **9.5 mm across flats** measures about **11 mm across corners**. The 9–11 mm range may be mostly this effect.
+2. **Expanded-foil honeycomb is never a perfect hexagon.** The cells are stretched and slightly crushed, and they vary across the panel.
+
+**Design rule:** don't rely on any pin fitting a cell precisely. Anything that goes into a cell must be **compliant or self-centering**: a tapered/conical tip, split flexure fingers, or a pin well under 9 mm with flexible fins. Better still, make the magnets do the holding and use the cells only to stop the clamp sliding sideways.
 
 ## Requirements
 
@@ -35,7 +44,15 @@ Hold-downs that keep slightly warped plywood flat against the honeycomb bed of a
 
 ## Concepts
 
-### 1. Cell pin + cam lever ⭐ leading candidate
+### 0. Magnetic edge foot ⭐ leading candidate
+A low printed body with magnets embedded in its **base**, sitting **directly on the steel honeycomb** beside the sheet (ideally in the safe border), with a thin finger reaching over the plywood edge. Optional short tapered nubs underneath drop into cells to resist sliding.
+- ✅ Gets the full magnet pull, unlike concept 4, which loses most of it to the wood gap (pull drops off steeply with distance).
+- ✅ Nothing above the sheet except a thin finger, so it's low profile. Place it anywhere, with no tools.
+- ✅ It works with the inconsistent cells because the magnets do the holding, not the pins.
+- ⚠️ The finger is a lever. Plywood springback tries to tip the foot up around its back edge, so put the magnets **close behind the finger** and keep the finger short. More, smaller magnets spread over the base beat one large magnet, because the thin foil saturates and can only carry so much flux under one spot.
+- ⚠️ The magnets on hand are too weak. See the magnet notes below.
+
+### 1. Cell pin + cam lever
 A pin drops into a honeycomb cell and locks with friction (a split or flexure pin) or by twisting (a hex key shape turned 30° to wedge against the cell walls). A low eccentric cam on top rotates down onto the plywood edge.
 - ✅ Place it anywhere on the bed, fast, no tools.
 - ⚠️ Needs the exact cell size. Hold-down force depends on how well the pin grips the thin foil walls.
@@ -51,9 +68,10 @@ A C-clamp or toggle clamp that hooks under the aluminum frame lip around the hon
 - ⚠️ Only works near the frame edge. Depends on the bed's frame geometry.
 
 ### 4. Magnetic hold-downs
-Printed caps with embedded neodymium magnets placed on top of the sheet, if the honeycomb is steel. Many are galvanized steel, but some are aluminum.
+Printed caps with embedded neodymium magnets placed **on top of the sheet**.
 - ✅ Very fast to place, and they work anywhere.
-- ⚠️ Weak through 3–6 mm of wood. Useless on aluminum honeycomb. Nickel-plated magnets are reflective, so cover them fully with the printed cap and keep them out of the beam path.
+- ❌ Confirmed too weak with the magnets on hand: 3–6 mm of wood is a large gap and kills the pull. Superseded by concept 0, which puts the magnets in direct contact with the steel.
+- ⚠️ Nickel-plated magnets are reflective, so cover them fully with the printed cap and keep them out of the beam path.
 
 ### 5. Laser-cut cam clamps (tool makes tool)
 Cut concepts 1 and 2 from 3–6 mm plywood or acrylic on the laser itself, with a printed or dowel pin.
@@ -73,11 +91,21 @@ A pin through a scrap area of the sheet grips inside a honeycomb cell (an expand
 - High-visibility filament colors help you spot clamps during job framing.
 - Avoid shiny metal hardware in the work area. Use black-oxide screws if hardware is needed.
 
+## Magnet notes
+
+- **Contact is everything.** Holding force falls off steeply with any gap, including the printed plastic floor. Seat magnets **flush with the base, or 0.2–0.4 mm recessed under a single thin layer**, never under several millimetres of plastic.
+- **Thin steel foil limits the force.** The honeycomb walls are thin and touch the magnet only along their edges, so expect far less than the rated pull (which assumes thick, flat steel). Spreading several small magnets across the base helps.
+- **Cup/pot magnets** (a magnet in a steel cup) focus flux on the contact face and hold better on thin steel for their size. They're worth trying if plain discs disappoint.
+- **Candidate upgrade:** N42–N52 discs around 10–15 mm × 3–5 mm, 3–4 per foot. Pick sizes before modelling the pockets.
+- **Pole arrangement:** alternating poles between neighbouring magnets shortens the flux path through thin steel and usually adds grip. It's an easy test once the magnets arrive.
+- **Handling:** strong neodymium magnets pinch hard and shatter if they snap together. Glue or press-fit them into pockets, with the cap fully covering them.
+
 ## Open questions / measurements needed
 
 - [x] Laser cutter: Creality Falcon A1, official honeycomb panel (460 × 346 × 15 mm), aluminum sacrificial plate underneath
-- [ ] Is the honeycomb foil magnetic? (fridge magnet test)
-- [ ] Honeycomb cell size (hex across flats), wall thickness, and cell depth (calipers)
+- [x] Is the honeycomb foil magnetic? **Yes, it's steel.** Magnets on hand are too weak through the wood.
+- [ ] Honeycomb cell size: **9–11 mm, inconsistent** (measured). Still needed: flat-to-flat vs corner-to-corner, wall thickness, and cell depth
+- [ ] Magnets on hand: size, grade, and count (could they work in concept 0 with direct steel contact?)
 - [ ] Panel frame edge profile, and the gap between the panel and the enclosure walls
 - [ ] Is the panel position fixed/registered? Jog the head to its X/Y limits and mark the actual safe border on the panel
 - [ ] Clearance from the nozzle tip/head underside to the material at focus, plus gantry clearance over the border zone
@@ -87,9 +115,10 @@ A pin through a scrap area of the sheet grips inside a honeycomb cell (an expand
 ## Next steps
 
 1. Take the measurements above. The safe-border map and the head clearance decide everything else.
-2. Print a quick PLA fit-test strip of cell pins with a range of diameters/flex to dial in the grip.
-3. Prototype concept 2 sized to grip the sheet edge from the safe border, then concept 1 if more force is needed.
-4. Move the parametric source into `src/` once Fusion (or another CAD tool) is available.
+2. Test the on-hand magnets in **direct contact** with the honeycomb, beside the sheet, pressing a finger or stick over the edge. They may be enough once the wood gap is gone.
+3. Print a PLA concept-0 test foot with pockets for the on-hand magnets. Upgrade the magnets only if it doesn't hold.
+4. If the foot slides, add tapered cell nubs underneath. Fall back to concepts 1 and 2 if magnets don't work out.
+5. Move the parametric source into `src/` once Fusion (or another CAD tool) is available.
 
 ## Folders
 
