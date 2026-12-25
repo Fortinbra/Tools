@@ -10,7 +10,8 @@ Hold-downs that keep slightly warped plywood flat against the honeycomb bed of a
 - Anchor to the honeycomb itself (cells or frame edge) without permanent modification.
 - **Low profile:** nothing above the material may hit the laser head or air-assist nozzle as it moves over the work.
 - Stay clear of the cut path. Clamp only at sheet edges or in scrap areas.
-- Tolerate stray beam exposure: use heat-tolerant materials, and avoid shiny metal near the work area that could reflect the beam.
+- **Never in the beam path.** No clamp material (PLA, PETG, ASA, wood, acrylic) will survive a direct hit, and all of them can ignite. Place clamps outside the job boundary with margin, and check with the machine's frame/boundary trace before firing.
+- Avoid shiny metal near the work area that could reflect the beam.
 - Quick to place and remove. No tools if possible.
 - Printed parts must fit within the 248 × 205 × 270 mm build volume (trivial for parts this size).
 
@@ -34,12 +35,12 @@ A C-clamp or toggle clamp that hooks under the aluminum frame lip around the hon
 ### 4. Magnetic hold-downs
 Printed caps with embedded neodymium magnets placed on top of the sheet, if the honeycomb is steel. Many are galvanized steel, but some are aluminum.
 - ✅ Very fast to place, and they work anywhere.
-- ⚠️ Weak through 3–6 mm of wood. Useless on aluminum honeycomb. Magnets are a beam/reflection concern.
+- ⚠️ Weak through 3–6 mm of wood. Useless on aluminum honeycomb. Nickel-plated magnets are reflective, so cover them fully with the printed cap and keep them out of the beam path.
 
 ### 5. Laser-cut cam clamps (tool makes tool)
 Cut concepts 1 and 2 from 3–6 mm plywood or acrylic on the laser itself, with a printed or dowel pin.
 - ✅ No printer needed and easy to iterate.
-- ⚠️ Plywood is flammable near the beam, and acrylic cams can crack.
+- ⚠️ Plywood and acrylic are both flammable, so these clamps must stay outside the beam path like any other. Acrylic cams can also crack.
 
 ### 6. Through-the-honeycomb tension
 A pin through a scrap area of the sheet hooks underneath the honeycomb (or into the cell) and tightens with a wing nut from above.
@@ -48,8 +49,10 @@ A pin through a scrap area of the sheet hooks underneath the honeycomb (or into 
 
 ## Material notes
 
-- **PETG or ASA** rather than PLA. They handle stray beam heat and the warm bed better.
+- **Safety first:** no printable plastic is laser-safe. PETG and ASA melt and burn under the beam just like PLA, and ASA gives off hazardous fumes when it burns. Placement keeps the clamps safe, not material choice. Keep every clamp outside the beam path with clearance, frame the job first, and never leave the cutter running unattended.
+- **PETG or ASA** for final parts, only because they resist softening from a warm bed and handle long-term clamping stress better than PLA. That doesn't make them beam-tolerant.
 - PLA is fine for quick fit-test prototypes of pin-to-cell geometry.
+- High-visibility filament colors help you spot clamps during job framing.
 - Avoid shiny metal hardware in the work area. Use black-oxide screws if hardware is needed.
 
 ## Open questions / measurements needed
