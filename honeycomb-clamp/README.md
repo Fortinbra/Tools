@@ -98,6 +98,17 @@ A pin through a scrap area of the sheet grips inside a honeycomb cell (an expand
 - **Cup/pot magnets** (a magnet in a steel cup) focus flux on the contact face and hold better on thin steel for their size. They're worth trying if plain discs disappoint.
 - **Candidate upgrade:** N42–N52 **bar/block magnets about 30–40 × 10 × 3–5 mm, magnetized through the thickness**, 1–2 per foot. A bar spans several 9–11 mm cells, so it always touches several walls. A small disc (10–15 mm) covers about one cell and grips inconsistently depending on where it lands. If you use discs, go ≥ 20 mm. Rule of thumb: the magnet face should be at least twice the cell size. Pick sizes before modelling the pockets.
 - **Shortlisted:** 60 × 10 × 5 mm N52 bars ([SRENMSMT on Amazon](https://www.amazon.com/dp/B0F42TXWBS)). They span about 5–6 cells and fit inside the ~15 mm safe border. Rated around 9–14 kg on thick steel, but expect only a fraction of that on foil. Plan one bar per foot, and confirm they're magnetized through the 5 mm thickness.
+- **Status:** 4-pack ordered for testing. If testing goes well, buy the 30-pack for production feet and spares.
+
+### Magnet test plan (when the 4-pack arrives)
+
+1. **Confirm the specs:** measure the bars with calipers (real tolerances matter for the pockets), and check that the poles are on the 60 × 10 faces (the bar should snap flat onto the honeycomb).
+2. **Measure the pull:** set a bar flat on the honeycomb and pull straight up with a luggage scale through a string loop. Do it at several spots and orientations (along vs across the cell rows). Record min/max.
+3. **Measure the gap loss:** repeat through 0.2, 0.4, and 0.6 mm printed shims. This sets how thick the pocket floor can be, if any.
+4. **Try pole patterns:** with two bars side by side, compare same poles vs alternating poles.
+5. **Edge test:** with a bar beside warped plywood and a stick finger over the edge, does it flatten the sheet without lifting off?
+
+Record results here before designing the pockets.
 - **Pole arrangement:** alternating poles between neighbouring magnets shortens the flux path through thin steel and usually adds grip. It's an easy test once the magnets arrive.
 - **Handling:** strong neodymium magnets pinch hard and shatter if they snap together. Glue or press-fit them into pockets, with the cap fully covering them.
 
