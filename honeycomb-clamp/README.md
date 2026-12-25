@@ -96,7 +96,7 @@ A pin through a scrap area of the sheet grips inside a honeycomb cell (an expand
 - **Contact is everything.** Holding force falls off steeply with any gap, including the printed plastic floor. Seat magnets **flush with the base, or 0.2–0.4 mm recessed under a single thin layer**, never under several millimetres of plastic.
 - **Thin steel foil limits the force.** The honeycomb walls are thin and touch the magnet only along their edges, so expect far less than the rated pull (which assumes thick, flat steel). Spreading several small magnets across the base helps.
 - **Cup/pot magnets** (a magnet in a steel cup) focus flux on the contact face and hold better on thin steel for their size. They're worth trying if plain discs disappoint.
-- **Candidate upgrade:** N42–N52 discs around 10–15 mm × 3–5 mm, 3–4 per foot. Pick sizes before modelling the pockets.
+- **Candidate upgrade:** N42–N52 **bar/block magnets about 30–40 × 10 × 3–5 mm, magnetized through the thickness**, 1–2 per foot. A bar spans several 9–11 mm cells, so it always touches several walls. A small disc (10–15 mm) covers about one cell and grips inconsistently depending on where it lands. If you use discs, go ≥ 20 mm. Rule of thumb: the magnet face should be at least twice the cell size. Pick sizes before modelling the pockets.
 - **Pole arrangement:** alternating poles between neighbouring magnets shortens the flux path through thin steel and usually adds grip. It's an easy test once the magnets arrive.
 - **Handling:** strong neodymium magnets pinch hard and shatter if they snap together. Glue or press-fit them into pockets, with the cap fully covering them.
 
